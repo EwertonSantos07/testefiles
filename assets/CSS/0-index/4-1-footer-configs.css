@@ -1,0 +1,75 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   SITE FOOTER (BASE & STRUCTURE)
+   ========================================================================== */
+.tl-footer {
+    width: 100%;
+    background-color: var(--main-cl, #fbfbfd); /* theme-colors */
+    border-top: 1px solid var(--border-titanium, rgba(54, 57, 63, 0.16)); /* theme-colors */
+    color: var(--main-text, #424245); /* theme-colors */
+    font-family: var(--font-ui); /* fonts-text */
+    font-size: 0.85rem;
+    padding: 48px env(safe-area-inset-right) calc(32px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+}
+
+.tl-footer-container {
+    max-width: var(--tl-container-max, 1280px);
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 var(--tl-gutter-x, 24px);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .tl-footer {
+        padding-top: 40px;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .tl-footer {
+        padding-top: 36px;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
+    }
+
+    .tl-footer-top-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .tl-footer-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .tl-separator {
+        display: none;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .tl-footer {
+        padding-top: 32px;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        font-size: 0.82rem;
+    }
+
+    .tl-footer-top-inner {
+        gap: 24px;
+    }
+}

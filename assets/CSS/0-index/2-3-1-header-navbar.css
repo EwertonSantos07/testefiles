@@ -1,0 +1,76 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   OBJECT 2A: NAVBAR
+   ========================================================================== */
+.navbar-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-list > li {
+    position: relative;
+}
+
+.navbar-text {
+    font-family: var(--font-ui); /* fonts-text */
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 0;
+    cursor: pointer;
+    --fx-tracking: 0.8px;
+    --fx-spacing-delta: var(--fx-navbar-spacing-delta, 0.5px);
+}
+
+/* Intermediate desktop spacing safeguard before mobile switch */
+@media (max-width: 1120px) {
+    .navbar-list {
+        gap: 16px;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .navbar-list {
+        gap: 14px;
+    }
+
+    .navbar-text {
+        font-size: 0.8rem;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .navbar-list {
+        gap: 12px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .navbar-list {
+        gap: 10px;
+    }
+}

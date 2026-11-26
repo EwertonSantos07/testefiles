@@ -1,0 +1,61 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* Global text shine + letter-spacing tracking effect */
+:root {
+    --fx-ink-dark: #1D1D1F;
+    --fx-ink-mid: #6E6E73;
+    --fx-shine-highlight: #8E8E93;
+    --fx-shine-duration: 0.5s;
+    --fx-spacing-duration: 0.3s;
+    --fx-spacing-delta: 0.7px;
+}
+
+.tl-fx-shine-tracking {
+    --_base-tracking: var(--fx-tracking, 0px);
+    letter-spacing: var(--_base-tracking);
+    background: linear-gradient(
+        115deg,
+        var(--fx-ink-dark, #1D1D1F) 20%,
+        var(--fx-shine-highlight, #8E8E93) 50%,
+        var(--fx-ink-mid, #6E6E73) 80%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition:
+        background-position var(--fx-shine-duration, 0.5s) ease,
+        letter-spacing var(--fx-spacing-duration, 0.3s) ease;
+}
+
+.tl-fx-shine-tracking:hover,
+.tl-fx-shine-tracking:focus-visible,
+a:hover .tl-fx-shine-tracking,
+a:focus-visible .tl-fx-shine-tracking,
+button:hover .tl-fx-shine-tracking,
+button:focus-visible .tl-fx-shine-tracking,
+li:hover > a .tl-fx-shine-tracking {
+    background-position: right center;
+    letter-spacing: calc(var(--_base-tracking) + var(--fx-spacing-delta, 0.7px));
+    will-change: background-position, letter-spacing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tl-fx-shine-tracking,
+    .tl-fx-shine-tracking:hover,
+    .tl-fx-shine-tracking:focus-visible,
+    a:hover .tl-fx-shine-tracking,
+    a:focus-visible .tl-fx-shine-tracking,
+    button:hover .tl-fx-shine-tracking,
+    button:focus-visible .tl-fx-shine-tracking,
+    li:hover > a .tl-fx-shine-tracking {
+        transition: none;
+        will-change: auto;
+        letter-spacing: var(--_base-tracking);
+    }
+}

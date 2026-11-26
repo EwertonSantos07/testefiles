@@ -1,0 +1,36 @@
+@charset "UTF-8";
+
+
+/* 
+Última atualização neste arquivo:
+ter, 24 NOV 2026
+*/
+
+/* ==========================================================================
+   OBJETO 2C: SUBDROPDOWN (NÍVEL 2)
+   ========================================================================== */
+.subdropdown-content {
+    position: absolute;
+    top: -8px;
+    left: calc(100% + 6px);
+    min-width: 185px;
+    background-color: var(--seco-cl, #DFDDD6); /* theme-colors */
+    border: 1px solid var(--border-titanium, rgba(54, 57, 63, 0.16)); /* theme-colors */
+    border-radius: 12px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    z-index: 51;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-6px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.navbar-subdropdown:hover > .subdropdown-content,
+.navbar-subdropdown:focus-within > .subdropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}

@@ -1,0 +1,36 @@
+@charset "UTF-8";
+
+/* 
+Última atualização neste arquivo:
+ter, 24 NOV 2026
+*/
+
+/* ==========================================================================
+   PALETA GLOBAL DO PORTAL - GRAFITE / PÉROLA / TITÂNIO
+   ========================================================================== */
+:root {
+    /* 1. Superfícies Principais (60% / 30%) */
+    --main-cl: #FAF9F6; /* Pérola Brilhante - fundo base e rastro do Matrix */
+    --seco-cl: #DFDDD6; /* Pérola Queimada - header, navbar e seção secundária */
+
+    /* 2. Tipografia Principal (10%) */
+    --main-text: #36393F; /* Grafite / Pérola Escura - textos principais */
+    --seco-text: #525B66; /* Ardósia / Destaque tipográfico secundário */
+
+    /* 3. Destaques / Acento Digital */
+    --main-highlights: orange;
+    --seco-highlights: purple;
+
+    /* 4. Bordas */
+    --border-titanium: #E5E5EA;
+    --border-diag: 0px solid transparent;
+
+    /* 4. Sombras */
+    --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.07);
+
+    /* 4. Transparências */
+    --glass-pearl: rgba(245, 245, 247, 0.82);
+    --glass-dark: rgba(29, 29, 31, 0.85);
+    
+    
+}

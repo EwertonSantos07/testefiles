@@ -1,0 +1,57 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   OBJECT 1: "TOM LEE" BRAND (Stylized Typography)
+   ========================================================================== */
+.tl-brand-link {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.tl-brand-title {
+    font-family: var(--font-heading); /* fonts-text */
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+    --fx-tracking: 3px;
+    --fx-spacing-delta: 0.8px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .tl-brand-title {
+        font-size: 1.28rem;
+        --fx-tracking: 2.5px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .tl-brand-title {
+        font-size: 1.2rem;
+        --fx-tracking: 2.2px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .tl-brand-title {
+        font-size: 1.12rem;
+        --fx-tracking: 1.8px;
+    }
+}

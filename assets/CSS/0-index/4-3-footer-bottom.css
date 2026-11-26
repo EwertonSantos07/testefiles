@@ -1,0 +1,167 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   FOOTER BOTTOM AREA
+   ========================================================================== */
+.tl-footer-bottom {
+    width: 100%;
+    padding-top: 28px;
+    border-top: 1px solid var(--border-titanium, rgba(54, 57, 63, 0.16)); /* theme-colors */
+}
+
+.tl-footer-bottom-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tl-footer-brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* Footer brand (reuses global text effects module) */
+.tl-footer-brand-link {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tl-footer-brand-title {
+    font-family: var(--font-heading); /* fonts-text */
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-transform: uppercase;
+    --fx-tracking: 2px;
+    --fx-spacing-delta: 0.5px;
+}
+
+/* Consolidated line: Copyright + LinkedIn - Location - Email - Version */
+.tl-footer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-ui); /* fonts-text */
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--main-text, #424245); /* theme-colors */
+    overflow-wrap: anywhere;
+}
+
+.tl-footer-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tl-footer-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    color: var(--main-text, #424245); /* theme-colors */
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.tl-footer-social:hover {
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    transform: translateY(-1px);
+}
+
+.tl-footer-social:focus-visible {
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    transform: translateY(-1px);
+    outline: 2px solid var(--seco-text, #1d1d1f); /* theme-colors */
+    outline-offset: 2px;
+}
+
+.tl-footer-meta > span > i {
+    color: var(--main-text, #424245); /* theme-colors */
+    margin-right: 4px;
+}
+
+.tl-separator {
+    color: var(--border-titanium, rgba(54, 57, 63, 0.28)); /* theme-colors */
+}
+
+/* Version badge */
+.tl-version {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    font-family: var(--font-ui); /* fonts-text */
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--main-text, #424245); /* theme-colors */
+    background-color: var(--border-titanium, rgba(54, 57, 63, 0.16)); /* theme-colors */
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .tl-footer-bottom {
+        padding-top: 24px;
+    }
+
+    .tl-footer-bottom-inner {
+        gap: 14px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .tl-footer-bottom {
+        padding-top: 22px;
+    }
+
+    .tl-footer-brand-row {
+        gap: 12px;
+    }
+
+    .tl-footer-meta {
+        gap: 8px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .tl-footer-bottom {
+        padding-top: 20px;
+    }
+
+    .tl-footer-brand-title {
+        font-size: 0.98rem;
+        --fx-tracking: 1.5px;
+    }
+
+    .tl-footer-meta {
+        font-size: 0.75rem;
+        gap: 6px;
+    }
+
+    .tl-version {
+        font-size: 0.7rem;
+    }
+}

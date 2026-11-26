@@ -1,0 +1,236 @@
+@charset "UTF-8";
+
+/* Este efeito é carregado no index HTML e na class dos objetos */
+
+/* 
+Última atualização neste arquivo:
+ter, 24 NOV 2026
+*/
+
+:root {
+    /* Cores e superfícies alinhadas ao tema do portal */
+    --btn-bg-surface: #FAF9F6;
+    --btn-bg-pearl: #DFDDD6;
+    --btn-bg-graphite: #36393F;
+    --btn-bg-charcoal: #525B66;
+    --btn-text-graphite: #36393F;
+    --btn-text-titanium: #525B66;
+    --btn-text-light: #FAF9F6;
+    --btn-border-subtle: rgba(54, 57, 63, 0.16);
+    --btn-border-hover: rgba(54, 57, 63, 0.42);
+    --btn-shadow-rest: 0 2px 8px rgba(54, 57, 63, 0.05);
+    --btn-shadow-hover: 0 10px 24px rgba(54, 57, 63, 0.12);
+    --btn-sheen: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 80%
+    );
+    --btn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Família e peso base de fonte (sem tamanho) */
+    --btn-font-family: inherit;
+    --btn-font-weight: 600;
+}
+
+/* ==========================================================================
+1. LAYOUT (Cores, fonte sem tamanho, sombras, reflexo e movimentos)
+   ========================================================================== */
+.tl-btn {
+    --_btn-tracking: var(--btn-tracking, 0.6px);
+    --_btn-tracking-hover: var(--btn-tracking-hover, 1.1px);
+    --_btn-lift: var(--btn-lift, -2px);
+
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--btn-gap, 10px);
+    padding: var(--btn-pad-y, 12px) var(--btn-pad-x, 22px);
+    border-radius: var(--btn-radius, 10px);
+    border: 1px solid var(--btn-border-subtle, rgba(54, 57, 63, 0.16));
+    background: linear-gradient(
+        135deg,
+        var(--btn-bg-surface, #FAF9F6) 0%,
+        var(--btn-bg-pearl, #DFDDD6) 100%
+    );
+    color: var(--btn-text-graphite, #36393F);
+    font-family: var(--btn-font-family);
+    font-size: var(--btn-font-size, 0.9rem);
+    font-weight: var(--btn-font-weight);
+    letter-spacing: var(--_btn-tracking);
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--btn-shadow-rest, 0 2px 8px rgba(54, 57, 63, 0.05));
+    transition:
+        transform 0.28s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        letter-spacing 0.28s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        background-color 0.25s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        border-color 0.25s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        box-shadow 0.3s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        color 0.25s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Reflexo diagonal sutil no hover */
+.tl-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--btn-sheen);
+    transform: translateX(-130%) skewX(-18deg);
+    transition: transform 0.55s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    pointer-events: none;
+    z-index: -1;
+}
+
+.tl-btn i,
+.tl-btn svg,
+.tl-btn .tl-top-arrow {
+    color: var(--btn-text-titanium, #525B66);
+    transition:
+        transform 0.28s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        color 0.25s var(--btn-ease, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.tl-btn:hover,
+.tl-btn:focus-visible {
+    transform: translateY(var(--_btn-lift));
+    letter-spacing: var(--_btn-tracking-hover);
+    border-color: var(--btn-border-hover, rgba(54, 57, 63, 0.42));
+    box-shadow: var(--btn-shadow-hover, 0 10px 24px rgba(54, 57, 63, 0.12));
+}
+
+.tl-btn:hover::after,
+.tl-btn:focus-visible::after {
+    transform: translateX(130%) skewX(-18deg);
+}
+
+.tl-btn:hover i,
+.tl-btn:hover svg,
+.tl-btn:focus-visible i,
+.tl-btn:focus-visible svg {
+    transform: translateX(2px);
+    color: var(--btn-text-graphite, #36393F);
+}
+
+.tl-btn:hover .tl-top-arrow,
+.tl-btn:focus-visible .tl-top-arrow {
+    transform: translateY(-2px);
+    color: var(--btn-text-graphite, #36393F);
+}
+
+.tl-btn:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow: var(--btn-shadow-rest, 0 2px 8px rgba(54, 57, 63, 0.05));
+}
+
+.tl-btn:active::after {
+    transition-duration: 0.15s;
+}
+
+/* Variação de layout escuro (quando precisar de contraste forte) */
+.tl-btn-dark {
+    --btn-font-weight: 700;
+    background: linear-gradient(
+        135deg,
+        var(--btn-bg-graphite, #36393F) 0%,
+        var(--btn-bg-charcoal, #525B66) 100%
+    );
+    border-color: var(--btn-bg-graphite, #36393F);
+    color: var(--btn-text-light, #FAF9F6);
+    box-shadow: 0 6px 18px rgba(54, 57, 63, 0.16);
+}
+
+.tl-btn-dark::after {
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(250, 249, 246, 0.16) 50%,
+        transparent 80%
+    );
+}
+
+.tl-btn-dark i,
+.tl-btn-dark svg,
+.tl-btn-dark .tl-top-arrow {
+    color: rgba(250, 249, 246, 0.82);
+}
+
+.tl-btn-dark:hover,
+.tl-btn-dark:focus-visible {
+    color: var(--btn-text-light, #FAF9F6);
+    border-color: var(--btn-bg-graphite, #36393F);
+    box-shadow: 0 12px 26px rgba(54, 57, 63, 0.24);
+}
+
+.tl-btn-dark:hover i,
+.tl-btn-dark:hover svg,
+.tl-btn-dark:hover .tl-top-arrow,
+.tl-btn-dark:focus-visible i,
+.tl-btn-dark:focus-visible svg,
+.tl-btn-dark:focus-visible .tl-top-arrow {
+    color: var(--btn-text-light, #FAF9F6);
+}
+
+/* ==========================================================================
+2. DIMENSÕES (Apenas medidas por posição/contexto)
+   ========================================================================== */
+
+/* Dimensão principal (destaque na main / hero) */
+.tl-btn-dim-main {
+    --btn-pad-y: 14px;
+    --btn-pad-x: 28px;
+    --btn-radius: 12px;
+    --btn-gap: 10px;
+    --btn-font-size: 0.96rem;
+    --btn-tracking: 0.8px;
+    --btn-tracking-hover: 1.5px;
+    --btn-lift: -2px;
+}
+
+/* Dimensão compacta (navbar / cards / ações secundárias) */
+.tl-btn-dim-sm {
+    --btn-pad-y: 8px;
+    --btn-pad-x: 14px;
+    --btn-radius: 8px;
+    --btn-gap: 7px;
+    --btn-font-size: 0.8rem;
+    --btn-tracking: 0.4px;
+    --btn-tracking-hover: 0.8px;
+    --btn-lift: -1.5px;
+}
+
+/* Dimensão "tímida" (discreta no canto inferior / rodapé / apoio) */
+.tl-btn-dim-shy {
+    --btn-pad-y: 6px;
+    --btn-pad-x: 11px;
+    --btn-radius: 7px;
+    --btn-gap: 5px;
+    --btn-font-size: 0.74rem;
+    --btn-tracking: 0.3px;
+    --btn-tracking-hover: 0.6px;
+    --btn-lift: -1px;
+}
+
+/* Acessibilidade: reduz movimento se solicitado no sistema */
+@media (prefers-reduced-motion: reduce) {
+    .tl-btn,
+    .tl-btn::after,
+    .tl-btn i,
+    .tl-btn svg,
+    .tl-btn .tl-top-arrow {
+        transition: none;
+    }
+
+    .tl-btn:hover,
+    .tl-btn:focus-visible,
+    .tl-btn:active {
+        transform: none;
+    }
+
+    .tl-btn::after {
+        display: none;
+    }
+}

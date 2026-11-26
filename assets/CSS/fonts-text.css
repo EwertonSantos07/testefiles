@@ -1,0 +1,75 @@
+@charset "UTF-8";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+/* 
+Última atualização neste arquivo:
+ter, 24 NOV 2026
+*/
+
+:root {
+    /* Famílias de fontes principais do portal */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-ui: 'JetBrains Mono', monospace;
+
+    /* Pesos padrão */
+    --font-weight-heading: 700;
+    --font-weight-subheading: 600;
+    --font-weight-body: 400;
+    --font-weight-ui: 600;
+
+    /* Escala tipográfica base (ajustável por contexto/componente) */
+    --text-h1: clamp(1.8rem, 3.2vw, 2.8rem);
+    --text-h2: clamp(1.25rem, 2vw, 1.65rem);
+    --text-body: 1rem;
+    --text-bullet: 0.95rem;
+    --text-ui: 0.85rem;
+    --text-label: 0.78rem;
+}
+
+/* Títulos e subtítulos */
+.tl-font-heading,
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-heading);
+    line-height: 1.2;
+}
+
+.tl-font-subheading {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-subheading);
+    line-height: 1.35;
+}
+
+/* Corpo de texto, bullet points, botões e labels */
+body,
+.tl-font-body,
+p,
+li,
+button,
+.tl-btn,
+label {
+    font-family: var(--font-ui);
+    font-weight: var(--font-weight-body);
+    line-height: 1.6;
+}
+
+ul li,
+ol li,
+.tl-font-bullet {
+    font-size: var(--text-bullet);
+}
+
+button,
+.tl-btn,
+.tl-font-ui {
+    font-size: var(--text-ui);
+    font-weight: var(--font-weight-ui);
+}
+
+label,
+.tl-font-label {
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-ui);
+}

@@ -1,0 +1,52 @@
+@charset "UTF-8";
+
+/* 
+Última atualização neste arquivo:
+ter, 24 NOV 2026
+*/
+
+/* ==========================================================================
+   OBJETO 2B: DROPDOWN (NÍVEL 1)
+   ========================================================================== */
+.dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: -10px;
+    min-width: 200px;
+    background-color: var(--seco-cl, #DFDDD6); /* theme-colors */
+    border: 1px solid var(--border-titanium, rgba(54, 57, 63, 0.16)); /* theme-colors */
+    border-radius: 12px;
+    padding: 8px;
+    margin: 0;
+    list-style: none;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    z-index: 50;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease,
+        visibility 0.2s ease;
+}
+
+.navbar-dropdown:hover > .dropdown-content,
+.navbar-dropdown:focus-within > .dropdown-content {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-content li {
+    position: relative;
+}
+
+/* Tipografia e parâmetros do efeito para o texto do dropmenu */
+.dropmenu-text {
+    font-family: var(--font-ui); /* fonts-text */
+    font-size: 0.86rem;
+    font-weight: 500;
+    text-decoration: none;
+    --fx-tracking: 0px;
+    --fx-spacing-delta: var(--fx-navbar-spacing-delta, 0.5px);
+}

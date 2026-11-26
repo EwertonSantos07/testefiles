@@ -1,0 +1,365 @@
+<!-- Estrutura Inicial da LandPage -->
+<!-- Last update: 15/08/2026 as 12:26 -->
+<!-- Last Deploy: 15/08/2026 as 12:53 -->
+<!-- NÃO ESQUECER DE ATUALIZAR AS CHAVES ANTES DE EXECUTAR -->
+
+<!-- TOM LEE PORTAL - Estrutura Base (v1.4) -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- Global Operation Keys (Local Test, Apache Server, Production Server) -->
+    <script>
+        window.globaLib = {
+            // Displays console logs, status (true = Debugging | false = Final Environment)
+            sttsConsole: true,
+
+            // Routing Environment (-1 = Live Server w/# | 0 = Apache .htaccess | 1 = /testefiles/ 404.html)
+            envDebug: 1,
+
+            // Production Environments (0 = Staging/Testing | 1 = Production)
+            envPro: 0
+        };
+
+        if (globaLib.sttsConsole) {
+            console.log("⚙️ Initialization Keys (globaLib):", globaLib);
+        }
+    </script>
+
+    <!-- Initial Information -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Tom Lee Digital Studio">
+
+    <!-- Site Icon (SVG Typographic Favicon) -->
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231D1D1F'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system, BlinkMacSystemFont, sans-serif' font-weight='800' font-size='50' letter-spacing='2' fill='%23F5F5F7'>TL</text></svg>">
+
+    <!-- SEO -->
+    <title>Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy</title>
+    <meta name="description" content="Digital portal and studio focused on B2B solutions, workflow optimization, artificial intelligence, technical content, and academy.">
+    <meta name="keywords" content="B2B Solutions, Workflow, Artificial Intelligence, AI, Content, Technical Content, Academy, Web Development, Automation, Tom Lee Portal">
+
+    <!-- Font Awesome 7.3.1 -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+
+    <!-- Canonical & Social Meta -->
+    <link rel="canonical" href="https://ewertonsantos07.github.io/tomleeportal/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Tom Lee Portal">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ewertonsantos07.github.io/tomleeportal/">
+    <meta property="og:title" content="Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy">
+    <meta property="og:description" content="Explore B2B solutions, workflow, AI, content, and academy in a clear and structured digital portal.">
+    <meta property="og:image" content="https://ewertonsantos07.github.io/tomleeportal/assets/IMG/presentation-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tom Lee Portal | B2B Solutions, Workflow, AI, Content & Academy">
+    <meta name="twitter:description" content="Explore B2B solutions, workflow, AI, content, and academy in a clear and structured digital portal.">
+    <meta name="twitter:image" content="https://ewertonsantos07.github.io/tomleeportal/assets/IMG/presentation-card.png">
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Tom Lee Portal",
+        "url": "https://ewertonsantos07.github.io/tomleeportal/",
+        "description": "Digital portal and studio focused on B2B solutions, workflow optimization, artificial intelligence, content, and academy.",
+        "inLanguage": "en-US"
+    }
+    </script>
+
+    <!-- 1. Global Modules -->
+    <link rel="stylesheet" href="assets/CSS/theme-colors.css">
+    <link rel="stylesheet" href="assets/CSS/fonts-text.css">
+    <link rel="stylesheet" href="assets/CSS/container-configs.css">
+    <link rel="stylesheet" href="assets/CSS/effects-text.css">
+    <link rel="stylesheet" href="assets/CSS/effects-imgs.css">
+    <link rel="stylesheet" href="assets/CSS/effects-btns.css">
+    <link rel="stylesheet" href="assets/CSS/effects-shadows.css">
+
+    <!-- 2. Index-Specific Layer (Shell) -->
+    <link rel="stylesheet" href="assets/CSS/0-index/0-index-imports.css">
+
+    <!-- 3. Home-Specific Layer -->
+    <link rel="stylesheet" href="assets/CSS/1-home/0-home-imports.css">
+
+    <!-- Router / Base URL -->
+    <script>
+        if (globaLib.sttsConsole) {
+            console.log("Page Definitions Completed;");
+        }
+
+        let baseURL = "/";
+        if (globaLib.envDebug === -1 || globaLib.envDebug === 0) {
+            baseURL = window.location.pathname.substring(0, window.location.pathname.lastIndexOf("/") + 1);
+        } else if (globaLib.envDebug === 1) {
+            baseURL = globaLib.envPro === 0 ? "/testefiles/" : "/tomleeportal/";
+        }
+
+        const baseTag = document.createElement("base");
+        baseTag.href = baseURL;
+        document.head.prepend(baseTag);
+
+        window.globaLib.baseDomain = baseURL;
+        window.globaLib.currentDomain = `${window.location.origin}${baseURL}`;
+
+        const rotaHash = window.location.hash.replace(/^#\/?/, "").trim();
+        const rotaPath = window.location.pathname
+            .replace(baseURL, "")
+            .replace(/^\/+|\/+$/g, "")
+            .replace(/^index\.html$/i, "")
+            .trim();
+
+        window.globaLib.stringTarget = rotaHash || rotaPath || "home";
+
+        if (globaLib.sttsConsole) {
+            console.log("\n⚙️ Routing Variables (globaLib):", globaLib);
+        }
+    </script>
+
+    <!-- Check ADM Session: If True monitoring GA4/GTM OFF || If False monitoring GA4/GTM ON -->
+    <script>
+        (() => {
+            const COOKIE_NAME = "GA_EXCLUDE_ADM";
+
+            if (window.location.hash === "#adm") {
+                const expiraEm = Date.now() + (365 * 24 * 60 * 60 * 1000);
+                document.cookie = `${COOKIE_NAME}=${expiraEm}; max-age=31536000; path=/; SameSite=Lax`;
+
+                if (globaLib.sttsConsole) {
+                    console.log("\n🛠️ ADM MODE ENABLED: Cookie generated.");
+                }
+            }
+
+            const cookieADM = document.cookie
+                .split("; ")
+                .find((row) => row.startsWith(`${COOKIE_NAME}=`));
+
+            if (cookieADM) {
+                const dataExpira = parseInt(cookieADM.split("=")[1], 10);
+                const diasRestantes = Math.ceil((dataExpira - Date.now()) / (1000 * 60 * 60 * 24));
+
+                if (globaLib.sttsConsole) {
+                    console.log(`\n%c🙈 ADM ENVIRONMENT: GTM suspended. Expires in ${diasRestantes} days.`, "color: #A3FF12;");
+                }
+            } else {
+                if (globaLib.sttsConsole) {
+                    console.log("\n👁️ USER MODE: GTM monitoring active.");
+                }
+
+                (function(w, d, s, l, i) {
+                    w[l] = w[l] || [];
+                    w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+                    var f = d.getElementsByTagName(s)[0],
+                        j = d.createElement(s),
+                        dl = l != "dataLayer" ? "&l=" + l : "";
+                    j.async = true;
+                    j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+                    f.parentNode.insertBefore(j, f);
+                })(window, document, "script", "dataLayer", "GTM-P9ZNHVHV");
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Barra de Progresso Superior (Inicia invisível) -->
+    <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+    </div>
+
+    <!-- Cabeçalho do Site - NavBar (Tom Lee Portal) -->
+    <header class="tl-header">
+        <div class="tl-header-container">
+            <div class="tl-brand">
+                <div class="tl-brand-link" title="Tom Lee Portal - Start">
+                    <span class="tl-brand-title tl-fx-shine-tracking effect-shadow-default" data-text="TOM LEE">TOM LEE</span>
+                </div>
+            </div>
+
+            <nav class="navbar" aria-label="Primary Navigation">
+                <ul class="navbar-list">
+                    <li class="navbar-dropdown">
+                        <a href="#" id="navbar-solucoes" class="navbar-text tl-fx-shine-tracking" role="button" aria-expanded="false" title="B2B Solutions and Technology" data-link="solutions">
+                            SOLUTIONS <i class="fa-solid fa-angle-down" aria-hidden="true"></i>
+                        </a>
+                        <ul class="dropdown-content">
+                            <li><a href="#" data-link="sites" title="Web Development, Hosting & Analytics" class="dropmenu-text tl-fx-shine-tracking">Sites</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="navbar-dropdown">
+                        <a href="#" id="navbar-revistas" class="navbar-text tl-fx-shine-tracking" role="button" title="Success Stories, New Technologies & More" data-link="magazines">
+                            MAGAZINES
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" id="navbar-livros" class="navbar-text tl-fx-shine-tracking" data-link="books" role="button" title="Technical Books & Guides">
+                            BOOKS
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" id="navbar-covers" class="navbar-text tl-fx-shine-tracking" data-link="songs" role="button" title="Covers, Productions & Albums">
+                            SONGS
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" id="navbar-colecao" class="navbar-text tl-fx-shine-tracking" data-link="collection" role="button" title="Everyday Products, Unboxings & Reviews">
+                            COLLECTION
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" id="navbar-financas" class="navbar-text tl-fx-shine-tracking" data-link="finances" role="button" title="Financial Management & Intelligence">
+                            FINANCES
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#" id="navbar-contato" class="navbar-text tl-fx-shine-tracking" data-link="contact" role="button" title="Send Us an Email">
+                            CONTACT
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button type="button" class="open-menu" aria-label="Open Menu" aria-expanded="false" aria-controls="tl-mobile-menu" data-link="open-menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer & Backdrop -->
+    <div class="tl-mobile-backdrop" data-link="close-menu" aria-hidden="true"></div>
+
+    <aside id="tl-mobile-menu" class="tl-mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+        <div class="tl-mobile-drawer-header">
+            <span class="tl-mobile-drawer-title">NAVIGATION</span>
+            <button type="button" class="close-menu" aria-label="Close Menu" data-link="close-menu">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav class="tl-mobile-nav">
+            <ul class="tl-mobile-list">
+                <li class="tl-mobile-group">
+                    <a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="solutions">SOLUTIONS</a>
+                    <ul class="tl-mobile-sublist">
+                        <li><a href="#" class="tl-mobile-sublink tl-fx-shine-tracking" data-link="sites">Sites</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="magazines">MAGAZINES</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="books">BOOKS</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="songs">SONGS</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="collection">COLLECTION</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="finances">FINANCES</a></li>
+                <li><a href="#" class="tl-mobile-link tl-fx-shine-tracking" data-link="contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Container para exibição de conteúdos via Fetch -->
+    <div id="main-content" class="main-iframe"></div>
+
+    <!-- Rodapé do Site - Tom Lee Portal -->
+    <footer class="tl-footer">
+        <div class="tl-footer-top">
+            <div class="tl-footer-container tl-footer-top-inner">
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Tom Lee">Portal</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="magazines" class="tl-fx-shine-tracking" title="Success Stories, New Technologies & More">Magazines</a></li>
+                        <li><a href="#" data-link="books" class="tl-fx-shine-tracking" title="Technical Books & Guides">Books</a></li>
+                        <li><a href="#" data-link="songs" class="tl-fx-shine-tracking" title="Covers, Productions & Albums">Songs</a></li>
+                        <li><a href="#" data-link="collection" class="tl-fx-shine-tracking" title="Everyday Products, Unboxings & Reviews">Collection</a></li>
+                        <li><a href="#" data-link="finances" class="tl-fx-shine-tracking" title="Financial Management & Intelligence">Finances</a></li>
+                        <li><a href="#" data-link="contact" class="tl-fx-shine-tracking" title="Send Us an Email">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="B2B Solutions and Technology">Solutions</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="sites" class="tl-fx-shine-tracking" title="Web Development, Hosting & Analytics">Sites</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Helpful Resources & Portal Tools">Resources</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="notifications" class="tl-fx-shine-tracking" title="News, Events & What's Next">Notifications</a></li>
+                        <li><a href="#" data-link="updates" class="tl-fx-shine-tracking" title="Latest Updates & Version Releases">Updates & Releases</a></li>
+                        <li><a href="#" data-link="academy" class="tl-fx-shine-tracking" title="Courses, Tech Know-How & Career Insights">Academy Hub</a></li>
+                        <li><a href="#" data-link="newsletter" class="tl-fx-shine-tracking" title="Newsletter Subscription & Follow-Up">Newsletter</a></li>
+                        <li><a href="#" data-link="documentation" class="tl-fx-shine-tracking" title="Technical Documentation & Guides">Documentation</a></li>
+                        <li><a href="#" data-link="faq" class="tl-fx-shine-tracking" title="Frequently Asked Questions & Support Forum">FAQ & Help</a></li>
+                        <li><a href="#" data-link="feedback" class="tl-fx-shine-tracking" title="Send Us Your Thoughts & Suggestions">Share Feedback</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Customer Support, Assistance & Contributions">Support</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="support" class="tl-fx-shine-tracking" title="Technical Assistance & Customer Support">Support Desk</a></li>
+                        <li><a href="#" data-link="request" class="tl-fx-shine-tracking" title="Request a Quote or Project Proposal">Service Request</a></li>
+                        <li><a href="#" data-link="contribute" class="tl-fx-shine-tracking" title="Support Our Work & Free Content">Contribute</a></li>
+                    </ul>
+                </div>
+
+                <div class="tl-footer-col">
+                    <h3 class="tl-footer-heading" title="Legal Information, Policies & Compliance">Legal & Privacy</h3>
+                    <ul class="tl-footer-links">
+                        <li><a href="#" data-link="terms" class="tl-fx-shine-tracking" title="Website Terms & Conditions of Use">Terms of Use</a></li>
+                        <li><a href="#" data-link="privacy" class="tl-fx-shine-tracking" title="Data Protection & Privacy Practices">Privacy Policy</a></li>
+                        <li><a href="#" data-link="cookies" class="tl-fx-shine-tracking" title="Cookie Usage & Tracking Preferences">Cookie Policy</a></li>
+                        <li><a href="#" data-link="rights" class="tl-fx-shine-tracking" title="Intellectual Property, Trademarks & Licensing">Copyright and Licenses</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="tl-footer-bottom">
+            <div class="tl-footer-container tl-footer-bottom-inner">
+                <div class="tl-footer-brand-row">
+                    <div class="tl-footer-brand-link" title="Tom Lee: Digital Studio">
+                        <span class="tl-footer-brand-title">TOM LEE Solutions</span>
+                    </div>
+
+                    <a href="#top" title="Back To Top" class="tl-btn tl-btn-dim-shy" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">
+                        Back to top <i class="fa-solid fa-chevron-up tl-top-arrow" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="tl-footer-meta">
+                    <span class="tl-footer-copy">
+                        2026 All rights reserved &copy;
+                        <span class="tl-footer-social" title="LinkedIn">
+                            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+                        </span>
+                        <span title="Visit Us at Our LinkedIn Page">Tom Lee Solutions.</span>
+                    </span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Curitiba, PR — Brazil</span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span><i class="fa-regular fa-envelope" aria-hidden="true"></i> tomleeportal@gmail.com</span>
+                    <span class="tl-separator" aria-hidden="true">-</span>
+                    <span class="tl-version"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> 1.4</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Iniciando Leitura DOM -->
+    <script type="module" src="assets/JAVA/master.js"></script>
+</body>
+</html>

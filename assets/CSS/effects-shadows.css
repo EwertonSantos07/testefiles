@@ -1,0 +1,59 @@
+@charset "UTF-8";
+
+/* 
+Última atualização neste arquivo:
+qua, 25 NOV 2026
+*/
+
+:root {
+    --shadow-reflect-opacity: 0.42;
+    --shadow-reflect-scale-y: 0.65;
+    --shadow-reflect-skew: -12deg;
+    --shadow-reflect-smudge-x: 2px;
+    --shadow-reflect-offset: -7.5px;
+    --shadow-reflect-blur: 2.4px;
+}
+
+.effect-shadow-default {
+    position: relative;
+    display: inline-block;
+    filter: drop-shadow(0 2px 2px rgba(29, 29, 31, 0.28));
+}
+
+/* Sombra/reflexo esfumaçado projetado para frente a partir da base do objeto */
+.effect-shadow-default[data-text]::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: var(--shadow-reflect-offset);
+    width: 100%;
+    pointer-events: none;
+    user-select: none;
+
+    /* Espelha a partir da base e puxa sutilmente como traço esfregado */
+    transform-origin: bottom center;
+    transform:
+        translateX(var(--shadow-reflect-smudge-x))
+        scaleY(calc(-1 * var(--shadow-reflect-scale-y)))
+        skewX(var(--shadow-reflect-skew));
+
+    /* Contorno esfumaçado em grafite */
+    color: rgba(29, 29, 31, var(--shadow-reflect-opacity));
+    -webkit-text-fill-color: rgba(29, 29, 31, var(--shadow-reflect-opacity));
+    background: none;
+    filter: blur(var(--shadow-reflect-blur));
+
+    /* Mais encorpado na junção e diluindo suavemente para frente */
+    -webkit-mask-image: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.5) 55%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.92) 0%,
+        rgba(0, 0, 0, 0.5) 55%,
+        transparent 100%
+    );
+}

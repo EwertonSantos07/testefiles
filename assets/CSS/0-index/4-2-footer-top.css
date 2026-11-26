@@ -1,0 +1,104 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   FOOTER TOP AREA (5 COLUMNS)
+   ========================================================================== */
+.tl-footer-top {
+    width: 100%;
+    padding-bottom: 36px;
+}
+
+.tl-footer-top-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 40px;
+}
+
+.tl-footer-heading {
+    font-family: var(--font-heading); /* fonts-text */
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--main-text, #424245); /* theme-colors */
+    margin-bottom: 16px;
+}
+
+.tl-footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tl-footer-links a {
+    font-family: var(--font-ui); /* fonts-text */
+    text-decoration: none;
+    color: var(--main-text, #424245); /* theme-colors */
+    font-size: 0.85rem;
+    line-height: 1.4;
+    display: inline-block;
+    transition: color 0.2s ease;
+}
+
+.tl-footer-links a:hover {
+    text-decoration: none;
+}
+
+.tl-footer-links a:focus-visible {
+    text-decoration: none;
+    outline: 2px solid var(--main-text, #424245); /* theme-colors */
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .tl-footer-top {
+        padding-bottom: 32px;
+    }
+
+    .tl-footer-top-inner {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .tl-footer-top {
+        padding-bottom: 28px;
+    }
+
+    .tl-footer-heading {
+        margin-bottom: 12px;
+    }
+
+    .tl-footer-links {
+        gap: 8px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .tl-footer-top {
+        padding-bottom: 24px;
+    }
+
+    .tl-footer-links a {
+        font-size: 0.82rem;
+    }
+}

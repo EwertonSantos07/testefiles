@@ -1,0 +1,137 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   HOME - SECTION ONE
+   ========================================================================== */
+.first-section {
+    box-sizing: border-box;
+    width: 100%;
+    background-color: var(--seco-cl, #DFDDD6); /* theme-colors */
+    padding-block: clamp(64px, 9vw, 112px);
+    padding-inline: max(
+        calc(var(--tl-gutter-x, 24px) + env(safe-area-inset-left)),
+        calc((100% - 1200px) / 2)
+    );
+    margin-bottom: clamp(48px, 6vw, 72px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: clamp(18px, 2.5vw, 28px);
+}
+
+/* Anchor offset below fixed header */
+#Engenharia-da-conversao {
+    scroll-margin-top: calc(var(--tl-header-height, 68px) + 16px + env(safe-area-inset-top));
+}
+
+/* Section typography */
+.first-section .H3 {
+    font-family: var(--font-heading, 'Orbitron', sans-serif); /* fonts-text */
+    color: var(--main-text, #424245); /* theme-colors */
+    font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    border-left: 4px solid var(--seco-text, #525B66); /* theme-colors */
+    padding-left: 16px;
+    margin: 0;
+}
+
+.first-section .P {
+    font-family: var(--font-ui, sans-serif); /* fonts-text */
+    color: var(--main-text, #424245); /* theme-colors */
+    font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    line-height: 1.65;
+    max-width: 72ch;
+    margin: 0;
+}
+
+/* Visual block / infographic */
+.an-div-infos {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: clamp(12px, 2vw, 24px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.an-div-infos .an-img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .first-section {
+        padding-block: clamp(56px, 8vw, 88px);
+        margin-bottom: clamp(40px, 5vw, 56px);
+    }
+
+    .an-div-infos {
+        border-radius: 10px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .first-section {
+        align-items: center;
+        text-align: center;
+        padding-block: 48px;
+        margin-bottom: 36px;
+    }
+
+    .first-section .H3 {
+        border-left: none;
+        border-bottom: 3px solid var(--text-highlight, #525B66);
+        padding-left: 0;
+        padding-bottom: 10px;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    .first-section .P {
+        text-align: center;
+        font-size: 0.94rem;
+    }
+
+    .an-div-infos {
+        border-radius: 8px;
+        margin-top: 12px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .first-section {
+        padding-block: 40px;
+        margin-bottom: 28px;
+        gap: 16px;
+    }
+
+    .first-section .H3 {
+        font-size: 1.32rem;
+    }
+
+    .first-section .P {
+        font-size: 0.88rem;
+        line-height: 1.55;
+    }
+}

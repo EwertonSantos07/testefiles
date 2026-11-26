@@ -1,0 +1,145 @@
+@charset "UTF-8";
+
+/*
+Last updated in this file:
+Thu, 26 NOV 2026
+*/
+
+/* ==========================================================================
+   MOBILE MENU TRIGGER (.open-menu)
+   Hidden by default on desktop (> 960px)
+   ========================================================================== */
+.open-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--text-h1, #1D1D1F); /* fonts-text - experimental */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.open-menu:hover {
+    color: var(--seco-text, #424245);
+}
+
+.open-menu:active {
+    transform: scale(0.96);
+}
+
+.open-menu:focus-visible {
+    outline: 2px solid var(--main-text, #1D1D1F);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   MOBILE NAVIGATION BUTTONS (.close-menu)
+   ========================================================================== */
+.close-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--seco-text, #1d1d1f); /* theme-colors */
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.close-menu:hover {
+    background-color: var(--border-titanium, rgba(54, 57, 63, 0.12));
+}
+
+.close-menu:active {
+    transform: scale(0.96);
+}
+
+.close-menu:focus-visible {
+    outline: 2px solid var(--main-text, #424245); /* theme-colors */
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale + 960px Nav Switch)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Navigation switch for compact screens (<= 960px) */
+@media (max-width: 960px) {
+    .open-menu {
+        display: inline-flex;
+    }
+}
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .open-menu {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .open-menu {
+        min-width: 42px;
+        min-height: 42px;
+        font-size: 1.35rem;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .open-menu {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.3rem;
+        padding: 4px 6px;
+    }
+}
+
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (4-Tier Scale)
+   Base (> 1024px): Notebooks & Desktop Screens
+   ========================================================================== */
+
+/* Tier 2: Medium — Tablets (Landscape & Portrait) */
+@media (max-width: 1024px) {
+    .close-menu {
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* Tier 3: Medium-Small — Mobile Landscape */
+@media (max-width: 767px) {
+    .close-menu {
+        min-width: 42px;
+        min-height: 42px;
+    }
+}
+
+/* Tier 4: Small — Mobile Portrait */
+@media (max-width: 480px) {
+    .close-menu {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 1.2rem;
+    }
+}
